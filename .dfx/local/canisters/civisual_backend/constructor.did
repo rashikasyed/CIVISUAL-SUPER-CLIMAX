@@ -1,0 +1,17 @@
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserProfile = 
+ record {
+   joinedAt: int;
+   name: text;
+   role: UserRole;
+ };
+service : {
+  getCallerUserProfile: () -> (opt UserProfile) query;
+  init: () -> ();
+  saveCallerUserProfile: (profile: UserProfile) -> ();
+}
